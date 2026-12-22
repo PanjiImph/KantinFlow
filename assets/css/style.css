@@ -1,0 +1,445 @@
+/* ============================================================================
+   KantinFlow - Custom Stylesheet (Emerald Modern SaaS / POS Theme)
+   ============================================================================ */
+
+:root {
+  --kf-primary: #059669;
+  --kf-primary-dark: #047857;
+  --kf-primary-light: #10b981;
+  --kf-primary-soft: #ecfdf5;
+  --kf-bg: #f8fafc;
+  --kf-surface: #ffffff;
+  --kf-text: #0f172a;
+  --kf-text-muted: #64748b;
+  --kf-border: #e2e8f0;
+  --kf-danger: #dc2626;
+  --kf-warning: #d97706;
+  --kf-sidebar-width: 260px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--kf-bg);
+  color: var(--kf-text);
+  margin: 0;
+  min-height: 100vh;
+}
+
+/* Override Bootstrap primary to Emerald */
+.btn-emerald {
+  background-color: var(--kf-primary);
+  border-color: var(--kf-primary);
+  color: #fff;
+  font-weight: 500;
+}
+
+.btn-emerald:hover,
+.btn-emerald:focus {
+  background-color: var(--kf-primary-dark);
+  border-color: var(--kf-primary-dark);
+  color: #fff;
+}
+
+.btn-outline-emerald {
+  border-color: var(--kf-primary);
+  color: var(--kf-primary);
+  font-weight: 500;
+}
+
+.btn-outline-emerald:hover {
+  background-color: var(--kf-primary);
+  color: #fff;
+}
+
+.text-emerald {
+  color: var(--kf-primary) !important;
+}
+
+.bg-emerald-soft {
+  background-color: var(--kf-primary-soft) !important;
+  color: var(--kf-primary-dark) !important;
+}
+
+/* Layout Wrapper */
+.kf-wrapper {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.kf-sidebar {
+  width: var(--kf-sidebar-width);
+  background-color: var(--kf-surface);
+  border-right: 1px solid var(--kf-border);
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 1040;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease;
+}
+
+.kf-sidebar-brand {
+  height: 64px;
+  padding: 0 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-bottom: 1px solid var(--kf-border);
+  text-decoration: none;
+}
+
+.kf-brand-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--kf-primary), var(--kf-primary-light));
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  box-shadow: 0 4px 10px rgba(5, 150, 105, 0.22);
+}
+
+.kf-brand-logo {
+  width: 40px;
+  height: 40px;
+  max-width: 40px;
+  max-height: 40px;
+  border-radius: 50%;
+  object-fit: contain;
+  flex-shrink: 0;
+  background-color: #fff;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+.kf-login-logo {
+  width: 112px;
+  height: 112px;
+  max-width: 112px;
+  max-height: 112px;
+  border-radius: 50%;
+  object-fit: contain;
+  background-color: #fff;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
+}
+
+.kf-receipt-logo {
+  width: 64px;
+  height: 64px;
+  max-width: 64px;
+  max-height: 64px;
+  border-radius: 50%;
+  object-fit: contain;
+}
+
+.kf-brand-title {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--kf-text);
+  line-height: 1.1;
+}
+
+.kf-brand-sub {
+  font-size: 0.72rem;
+  color: var(--kf-text-muted);
+}
+
+.kf-sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 0.75rem;
+}
+
+.kf-nav-section {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #94a3b8;
+  padding: 0.5rem 0.75rem 0.35rem;
+  margin-top: 0.4rem;
+}
+
+.kf-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: 10px;
+  color: #475569;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 0.2rem;
+  transition: all 0.15s ease;
+}
+
+.kf-nav-link i {
+  font-size: 1.05rem;
+  width: 20px;
+  text-align: center;
+}
+
+.kf-nav-link:hover {
+  background-color: #f1f5f9;
+  color: var(--kf-text);
+}
+
+.kf-nav-link.active {
+  background-color: var(--kf-primary-soft);
+  color: var(--kf-primary-dark);
+  font-weight: 600;
+}
+
+.kf-sidebar-footer {
+  padding: 0.85rem 1rem;
+  border-top: 1px solid var(--kf-border);
+  background-color: #fcfdfd;
+}
+
+/* Main Content */
+.kf-main {
+  flex: 1;
+  margin-left: var(--kf-sidebar-width);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Top Navbar */
+.kf-navbar {
+  height: 64px;
+  background-color: var(--kf-surface);
+  border-bottom: 1px solid var(--kf-border);
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+
+.kf-content {
+  flex: 1;
+  padding: 1.5rem;
+}
+
+/* Cards & Stats */
+.kf-card {
+  background-color: var(--kf-surface);
+  border: 1px solid var(--kf-border);
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.kf-stat-card {
+  background-color: var(--kf-surface);
+  border: 1px solid var(--kf-border);
+  border-radius: 14px;
+  padding: 1.2rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  height: 100%;
+}
+
+.kf-stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+}
+
+.kf-stat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+
+.kf-stat-value {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--kf-text);
+  line-height: 1.2;
+}
+
+.kf-stat-label {
+  font-size: 0.82rem;
+  color: var(--kf-text-muted);
+  font-weight: 500;
+}
+
+/* Tables */
+.table > :not(caption) > * > * {
+  padding: 0.78rem 0.9rem;
+  vertical-align: middle;
+}
+
+.table thead th {
+  background-color: #f8fafc;
+  color: #475569;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--kf-border);
+}
+
+/* Badges */
+.badge-soft-success {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.badge-soft-warning {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.badge-soft-danger {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.badge-soft-secondary {
+  background-color: #f1f5f9;
+  color: #475569;
+}
+
+.badge-soft-info {
+  background-color: #e0f2fe;
+  color: #075985;
+}
+
+/* POS Grid */
+.kf-pos-product {
+  border: 1px solid var(--kf-border);
+  border-radius: 12px;
+  background-color: #fff;
+  padding: 0.9rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.kf-pos-product:hover:not(.disabled) {
+  border-color: var(--kf-primary);
+  box-shadow: 0 4px 14px rgba(5, 150, 105, 0.12);
+  transform: translateY(-2px);
+}
+
+.kf-pos-product.disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  background-color: #f8fafc;
+}
+
+.kf-pos-cart {
+  position: sticky;
+  top: 84px;
+}
+
+/* Empty State */
+.kf-empty-state {
+  padding: 2.5rem 1rem;
+  text-align: center;
+  color: var(--kf-text-muted);
+}
+
+.kf-empty-state i {
+  font-size: 2.5rem;
+  color: #cbd5e1;
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+/* Login Page */
+.kf-login-wrapper {
+  min-height: 100vh;
+  background: radial-gradient(circle at top right, #d1fae5 0%, #f8fafc 45%, #ecfdf5 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.kf-login-card {
+  width: 100%;
+  max-width: 440px;
+  background: #ffffff;
+  border: 1px solid var(--kf-border);
+  border-radius: 18px;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+  padding: 2rem;
+}
+
+/* Sidebar Backdrop (Mobile) */
+.kf-sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  z-index: 1035;
+}
+
+@media (max-width: 991.98px) {
+  .kf-sidebar {
+    transform: translateX(-100%);
+  }
+
+  .kf-sidebar.show {
+    transform: translateX(0);
+  }
+
+  .kf-sidebar-backdrop.show {
+    display: block;
+  }
+
+  .kf-main {
+    margin-left: 0;
+  }
+
+  .kf-content {
+    padding: 1rem;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .kf-sidebar,
+  .kf-navbar,
+  .kf-no-print,
+  .kf-sidebar-backdrop,
+  .toast-container {
+    display: none !important;
+  }
+
+  .kf-main {
+    margin-left: 0 !important;
+  }
+
+  .kf-content {
+    padding: 0 !important;
+  }
+
+  body {
+    background: #fff !important;
+  }
+
+  .kf-card {
+    border: none !important;
+    box-shadow: none !important;
+  }
+}
