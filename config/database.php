@@ -65,15 +65,10 @@ function getDB(): PDO
         $pdo->exec("SET time_zone = '+07:00'");
         return $pdo;
     } catch (PDOException $e) {
-        error_log('[KantinFlow DB Error] ' . $e->getMessage());
-        http_response_code(500);
-        die('<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>Koneksi Database Gagal</title>'
-            . '<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"></head>'
-            . '<body class="bg-light d-flex align-items-center justify-content-center min-vh-100">'
-            . '<div class="card shadow-sm border-0 p-4" style="max-width:480px">'
-            . '<h5 class="text-danger fw-bold mb-2">Koneksi Database Bermasalah</h5>'
-            . '<p class="text-muted mb-3">Aplikasi tidak dapat terhubung ke database <code>kantinflow_db</code>. Pastikan layanan MySQL di XAMPP aktif dan database sudah diimpor.</p>'
-            . '<a href="" class="btn btn-success btn-sm">Muat Ulang</a>'
-            . '</div></body></html>');
-    }
+    error_log("[KantinFlow DB Error] " . $e->getMessage());
+    http_response_code(500);
+    echo "<h3>Detail Error Koneksi:</h3>";
+    echo "<pre>" . htmlspecialchars($e->getMessage()) . "</pre>";
+    exit;
+}
 }
